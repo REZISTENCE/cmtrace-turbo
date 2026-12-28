@@ -1,0 +1,29 @@
+=== Verbose logging started: 1/15/2026  10:17:01  Build type: SHIP UNICODE 5.00.10011.00  Calling process: C:\Windows\CCM\ccmsetup.exe ===
+MSI (c) (A4:1C) [10:17:01:100]: Resetting cached policy values
+MSI (c) (A4:1C) [10:17:01:101]: Machine policy value 'Debug' is 0
+MSI (c) (A4:1C) [10:17:01:128]: Note: 1: 2205 2:  3: 2205
+MSI (c) (A4:1C) [10:17:01:131]: Note: 1: 2228 2:  3: 2228 4: SELECT `Message` FROM `Error` WHERE `Error` = 1709
+MSI (c) (A4:1C) [10:17:01:175]: Machine policy value 'DisableRollback' is 0
+MSI (c) (A4:1C) [10:17:01:201]: PROPERTY CHANGE: Adding MsiLogFileLocation property. Its value is 'C:\Windows\CCM\Logs\ccmsetup.log'.
+MSI (c) (A4:1C) [10:17:01:240]: PROPERTY CHANGE: Adding CCMINSTALLDIR property. Its value is 'C:\Windows\CCM\'.
+MSI (c) (A4:1C) [10:17:02:010]: Doing action: CostInitialize
+MSI (c) (A4:1C) [10:17:02:012]: Machine policy value 'MaxPatchCacheSize' is 10
+MSI (c) (A4:1C) [10:17:02:355]: Doing action: InstallValidate
+MSI (c) (A4:1C) [10:17:02:400]: Feature: CCMClient; Installed: Absent;   Request: Local;   Action: Local
+MSI (c) (A4:1C) [10:17:02:401]: Component: CCMClientFiles; Installed: Absent;   Request: Local;   Action: Local
+MSI (c) (A4:1C) [10:17:02:500]: PROPERTY CHANGE: Modifying ADDLOCAL value. Its current value is 'ALL'. Its new value: 'CCMClient,CCMClientFiles'.
+MSI (c) (A4:1C) [10:17:02:640]: Doing action: InstallFiles
+MSI (c) (A4:1C) [10:17:02:710]: Note: 1: 2318 2: C:\Windows\ccmcache\2f\CMClient.msi
+MSI (s) (B8:20) [10:17:03:040]: Creating MSIHANDLE (12) of type 790542 for thread 8864
+MSI (s) (B8:20) [10:17:09:211]: Executing op: FileCopy(SourceName=ccmexec.exe,SourceCabKey=ccmexec.exe,DestName=ccmexec.exe,Attributes=512,FileSize=4289536,PerTick=65536,,VerifyMedia=1,,CheckCRC=0,,,InstallMode=58982400,HashOptions=0,HashValue=...)
+MSI (s) (B8:20) [10:17:14:500]: File will have security applied from OpCode.
+MSI (s) (B8:20) [10:17:20:815]: Executing op: End(Checksum=0,ProgressTotalHDWord=0,ProgressTotalLDWord=0)
+MSI (s) (B8:20) [10:17:21:010]: Note: 1: 1708 
+MSI (s) (B8:20) [10:17:21:014]: Product: Configuration Manager Client -- Installation failed.
+MSI (s) (B8:20) [10:17:21:016]: Windows Installer installed the product. Product Name: Configuration Manager Client. Product Version: 5.00.9128.1007. Product Language: 1033. Manufacturer: Microsoft Corporation. Installation success or error status: 1603.
+MSI (s) (B8:20) [10:17:44:512]: Product: Configuration Manager Client -- Error 1603. Fatal error during installation.
+MSI (s) (B8:20) [10:17:44:520]: Note: 1: 2203 2: C:\Windows\CCM\Logs\ccmsetup.log 3: -2147287038 
+MSI (s) (B8:20) [10:17:44:600]: MainEngineThread is returning 1603
+MSI (c) (A4:1C) [10:17:44:701]: Warning: installation rollback completed, retrying with alternate cache folder.
+MSI (c) (A4:1C) [10:17:45:001]: Return value 3.
+=== Verbose logging stopped: 1/15/2026  10:17:45 ===

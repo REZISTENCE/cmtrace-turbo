@@ -1,0 +1,279 @@
+/* ==========================================================================
+   CMTrace Turbo — bundled Nerd Fonts + palettes
+   - "pascal":        Borland Turbo Pascal 7 / Turbo Vision inspired
+   - "pascal-modern": refined modern take on the same hues (Nord-ish navy)
+   ========================================================================== */
+
+@font-face {
+  font-family: "JetBrainsMono Nerd Font";
+  src: url("../assets/fonts/JetBrainsMonoNerdFont-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrainsMono Nerd Font";
+  src: url("../assets/fonts/JetBrainsMonoNerdFont-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Symbols Nerd Font";
+  src: url("../assets/fonts/SymbolsNerdFont-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-nerd: "JetBrainsMono Nerd Font", "Symbols Nerd Font", monospace;
+  --font-mono: "JetBrainsMono Nerd Font", "Symbols Nerd Font", "Cascadia Mono", Consolas, "Courier New", monospace;
+  --log-font-size: 14px;
+  --row-h: 23px;
+  --ui-font-size: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Turbo Pascal (classic) — yellow on blue, grey menu bars, cyan frames
+   -------------------------------------------------------------------------- */
+html[data-theme="pascal"] {
+  color-scheme: dark;
+
+  --bg: #0000aa;
+  --bg-deep: #010378;
+  --bg-raise: #152b92;
+  --bg-hover: #1c3aa8;
+  --row-alt: #0303a4;
+  --row-hover: #162f9f;
+
+  --fg: #ffff55;
+  --fg-strong: #ffffff;
+  --fg-muted: #aaaaaa;
+  --fg-dim: #7f87cf;
+  --ts-color: #62e9f2;
+  --comp-color: #ffffff;
+  --thread-color: #c3c9ff;
+
+  --frame: #00aaaa;
+  --frame-bright: #0bdfea;
+  --border: #0b4fbf;
+  --border-soft: rgba(11, 223, 234, 0.22);
+
+  --accent: #f7ee0b;
+  --accent-fg: #010378;
+  --ok: #55ff55;
+  --danger: #ff5555;
+
+  /* menu bar (the grey DOS menu strip) */
+  --menubar-bg: #aaaaaa;
+  --menubar-fg: #000000;
+  --menubar-hot: #aa0000;
+  --menubar-hover-bg: #0000aa;
+  --menubar-hover-fg: #ffff55;
+  --menubar-border: #000000;
+
+  /* status bar */
+  --status-bg: #aaaaaa;
+  --status-fg: #000000;
+  --status-dim: #3f3f55;
+  --status-strong: #0000aa;
+  --status-line: #ffffff;
+  --status-sep: #000000;
+
+  /* dialogs & menus look like Turbo Vision grey dialogs */
+  --dlg-bg: #aaaaaa;
+  --dlg-fg: #000000;
+  --dlg-muted: #38385c;
+  --dlg-title-bg: #0000aa;
+  --dlg-title-fg: #ffff55;
+  --dlg-border: #000000;
+  --dlg-accent: #aa0000;
+  --dlg-input-bg: #0000aa;
+  --dlg-input-fg: #ffff55;
+  --dlg-input-border: #00aaaa;
+  --dlg-input-placeholder: #8f96d8;
+  --dlg-hover-bg: #0000aa;
+  --dlg-hover-fg: #ffff55;
+  --dlg-card-bg: #0000aa;
+  --dlg-card-fg: #ffff55;
+  --dlg-card-muted: #aaaaaa;
+  --dlg-card-border: #00aaaa;
+  --dlg-shadow: 5px 5px 0 rgba(0, 0, 0, 0.62);
+  --dlg-radius: 0px;
+  --dlg-line: rgba(0, 0, 0, 0.28);
+  --dlg-soft: rgba(0, 0, 0, 0.08);
+  --dlg-selected: #0000aa;
+  --tab-radius: 0px;
+  --sb-live: #006400;
+  --sb-paused: #aa0000;
+  --sb-static: #444455;
+  --btn-bg: #0000aa;
+  --btn-fg: #ffffff;
+  --btn-border: #000000;
+  --btn-primary-bg: #00aa00;
+  --btn-primary-fg: #000000;
+  --btn-danger-bg: #aa0000;
+  --btn-danger-fg: #ffff55;
+  --btn-radius: 0px;
+
+  /* log rows */
+  --sel-bg: #f7ee0b;
+  --sel-fg: #010378;
+  --sel-ring: #0bdfea;
+  --warn-bg: #aaaa00;
+  --warn-fg: #000000;
+  --warn-icon: #000000;
+  --error-bg: #aa0000;
+  --error-fg: #ffff55;
+  --error-icon: #ffff55;
+  --info-icon: #62e9f2;
+  --hit-bg: #00aaaa;
+  --hit-fg: #000000;
+  --hl-bg: #aa00aa;
+  --hl-fg: #ffffff;
+  --thread-hl-bg: rgba(11, 223, 234, 0.16);
+  --thread-hl-border: #0bdfea;
+
+  /* timeline */
+  --tl-bg: #010378;
+  --tl-info: #263cb8;
+  --tl-info-peak: #3a55d6;
+  --tl-warn: #f7ee0b;
+  --tl-error: #ff5555;
+  --tl-guide: rgba(11, 223, 234, 0.18);
+  --tl-cursor: #ffffff;
+
+  /* merged source colours */
+  --src-0: #55ffff;
+  --src-1: #ff77ff;
+  --src-2: #66ff66;
+  --src-3: #ffaa55;
+  --src-4: #ffffff;
+  --src-5: #ff6666;
+
+  --scroll-thumb: #00aaaa;
+  --scroll-thumb-hover: #0bdfea;
+  --scroll-track: #010378;
+  --overlay-veil: rgba(1, 3, 60, 0.82);
+  --focus-ring: #0bdfea;
+}
+
+/* --------------------------------------------------------------------------
+   Turbo Pascal Modern — the same hues, toned down for long sessions
+   -------------------------------------------------------------------------- */
+html[data-theme="pascal-modern"] {
+  color-scheme: dark;
+
+  --bg: #252b36;
+  --bg-deep: #1b2029;
+  --bg-raise: #2e3644;
+  --bg-hover: #394354;
+  --row-alt: #272e3a;
+  --row-hover: #303a4b;
+
+  --fg: #e5e9f0;
+  --fg-strong: #ffffff;
+  --fg-muted: #8b95a8;
+  --fg-dim: #5e6a82;
+  --ts-color: #88c0d0;
+  --comp-color: #d8dee9;
+  --thread-color: #a7b1c9;
+
+  --frame: #5e81ac;
+  --frame-bright: #88c0d0;
+  --border: #3b4252;
+  --border-soft: rgba(136, 192, 208, 0.16);
+
+  --accent: #ffd75f;
+  --accent-fg: #252b36;
+  --ok: #a3be8c;
+  --danger: #ff7a66;
+
+  --menubar-bg: #1b2029;
+  --menubar-fg: #ffd75f;
+  --menubar-hot: #ff7a66;
+  --menubar-hover-bg: #2e3644;
+  --menubar-hover-fg: #ffffff;
+  --menubar-border: #3b4252;
+
+  --status-bg: #1b2029;
+  --status-fg: #c3cbd9;
+  --status-dim: #7c879c;
+  --status-strong: #ffd75f;
+  --status-line: #3b4252;
+  --status-sep: #3b4252;
+
+  --dlg-bg: #2b323f;
+  --dlg-fg: #e5e9f0;
+  --dlg-muted: #9aa5b8;
+  --dlg-title-bg: #1b2029;
+  --dlg-title-fg: #ffd75f;
+  --dlg-border: #4c566a;
+  --dlg-accent: #ff7a66;
+  --dlg-input-bg: #1b2029;
+  --dlg-input-fg: #eceff4;
+  --dlg-input-border: #4c566a;
+  --dlg-input-placeholder: #6c7890;
+  --dlg-hover-bg: #3b4859;
+  --dlg-hover-fg: #ffd75f;
+  --dlg-card-bg: #232a35;
+  --dlg-card-fg: #e5e9f0;
+  --dlg-card-muted: #9aa5b8;
+  --dlg-card-border: #465062;
+  --dlg-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+  --dlg-radius: 10px;
+  --dlg-line: rgba(255, 255, 255, 0.13);
+  --dlg-soft: rgba(255, 255, 255, 0.06);
+  --dlg-selected: #ffd75f;
+  --tab-radius: 7px 7px 0 0;
+  --sb-live: #a3be8c;
+  --sb-paused: #ff7a66;
+  --sb-static: #7c879c;
+  --btn-bg: #3b4859;
+  --btn-fg: #e5e9f0;
+  --btn-border: #556274;
+  --btn-primary-bg: #ffd75f;
+  --btn-primary-fg: #1b2029;
+  --btn-danger-bg: #7a2e35;
+  --btn-danger-fg: #ffd7d0;
+  --btn-radius: 5px;
+
+  --sel-bg: #ffd75f;
+  --sel-fg: #1b2029;
+  --sel-ring: #ffd75f;
+  --warn-bg: #5c4a1e;
+  --warn-fg: #ffe08a;
+  --warn-icon: #ffd75f;
+  --error-bg: #5e2731;
+  --error-fg: #ffb9b2;
+  --error-icon: #ff7a66;
+  --info-icon: #88c0d0;
+  --hit-bg: #88c0d0;
+  --hit-fg: #1b2029;
+  --hl-bg: #b48ead;
+  --hl-fg: #1b2029;
+  --thread-hl-bg: rgba(136, 192, 208, 0.13);
+  --thread-hl-border: #88c0d0;
+
+  --tl-bg: #1b2029;
+  --tl-info: #3b465c;
+  --tl-info-peak: #55657f;
+  --tl-warn: #ebcb8b;
+  --tl-error: #ff7a66;
+  --tl-guide: rgba(136, 192, 208, 0.12);
+  --tl-cursor: #ffffff;
+
+  --src-0: #88c0d0;
+  --src-1: #b48ead;
+  --src-2: #a3be8c;
+  --src-3: #ebcb8b;
+  --src-4: #e5e9f0;
+  --src-5: #d08770;
+
+  --scroll-thumb: #46536a;
+  --scroll-thumb-hover: #5e81ac;
+  --scroll-track: #1b2029;
+  --overlay-veil: rgba(22, 27, 36, 0.84);
+  --focus-ring: #ffd75f;
+}

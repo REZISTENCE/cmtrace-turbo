@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-theme="pascal-modern">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#252b36">
+  <title>CMTrace Turbo — retro log viewer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230000aa'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%2300aaaa' stroke-width='2'/%3E%3Cpath d='M8 10l6 6-6 6M17 22h8' fill='none' stroke='%23ffff55' stroke-width='3' stroke-linecap='square'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app" class="app">
+
+    <!-- Classic Turbo Pascal style menu bar -->
+    <header class="menubar" id="menubar">
+      <div class="brand" title="CMTrace Turbo — a clean-room, loving tribute to CMTrace">
+        <span class="nf brand-glyph" aria-hidden="true">&#xf120;</span>
+        <span class="brand-name">CMTrace</span><span class="brand-accent">Turbo</span>
+      </div>
+      <nav class="menus" id="menus" aria-label="Main menu"></nav>
+      <div class="menubar-right">
+        <button class="menubar-btn" id="themeBadge" data-action="cycle-theme" title="Cycle colour palette (Alt+P)">
+          <span class="nf" aria-hidden="true">&#xf043;</span>
+          <span class="theme-name" id="themeName">Turbo Pascal Modern</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Open log tabs -->
+    <div class="tabbar" id="tabbar" role="tablist" aria-label="Open logs"></div>
+
+    <!-- Action toolbar -->
+    <div class="actionbar" id="actionbar">
+      <div class="ab-group">
+        <button class="tbtn" data-action="open-files" title="Open log files (Ctrl+O)"><span class="nf" aria-hidden="true">&#xf07c;</span><span class="tbtn-label">Open</span></button>
+        <button class="tbtn" data-action="open-path" title="Open a file path or UNC path (Ctrl+Shift+O)"><span class="nf" aria-hidden="true">&#xf0c1;</span><span class="tbtn-label">Path</span></button>
+        <button class="tbtn" data-action="browse" title="Browse log folders"><span class="nf" aria-hidden="true">&#xf0e8;</span><span class="tbtn-label">Browse</span></button>
+        <span class="ab-sep" aria-hidden="true"></span>
+        <button class="tbtn" data-action="find" title="Find in log (Ctrl+F)"><span class="nf" aria-hidden="true">&#xf002;</span><span class="tbtn-label">Find</span></button>
+        <button class="tbtn" data-action="filter" id="btnFilter" title="Advanced filter (Ctrl+Shift+F)"><span class="nf" aria-hidden="true">&#xf0b0;</span><span class="tbtn-label">Filter</span></button>
+        <button class="tbtn" data-action="highlight" id="btnHighlight" title="Highlight terms (Ctrl+H)"><span class="nf" aria-hidden="true">&#xf1fc;</span><span class="tbtn-label">Highlight</span></button>
+        <button class="tbtn" data-action="lookup" title="Error lookup (Ctrl+L)"><span class="nf" aria-hidden="true">&#xf188;</span><span class="tbtn-label">Lookup</span></button>
+        <span class="ab-sep" aria-hidden="true"></span>
+        <button class="tbtn" data-action="toggle-pause" id="btnPause" title="Pause or resume live tailing (Ctrl+P)"><span class="nf" aria-hidden="true">&#xf04c;</span><span class="tbtn-label">Pause</span></button>
+        <button class="tbtn" data-action="toggle-follow" id="btnFollow" title="Follow new lines as they are written"><span class="nf" aria-hidden="true">&#xf103;</span><span class="tbtn-label">Follow</span></button>
+      </div>
+      <div class="ab-spacer"></div>
+      <div class="sev-chips" id="sevChips" role="group" aria-label="Severity filters"></div>
+      <div class="ab-group ab-right">
+        <button class="tbtn" data-action="toggle-info" id="btnInfo" title="Toggle info pane (Ctrl+I)"><span class="nf" aria-hidden="true">&#xf05a;</span><span class="tbtn-label">Details</span></button>
+        <button class="tbtn" data-action="settings" title="Settings"><span class="nf" aria-hidden="true">&#xf013;</span><span class="tbtn-label">Settings</span></button>
+      </div>
+    </div>
+
+    <!-- Find bar (shown with Ctrl+F) -->
+    <div class="findbar hidden" id="findbar">
+      <span class="nf findbar-icon" aria-hidden="true">&#xf002;</span>
+      <input id="findInput" type="text" placeholder="Find in log…" autocomplete="off" spellcheck="false" aria-label="Find in log">
+      <button class="toggle-btn" id="findCase" title="Match case" aria-pressed="false">Aa</button>
+      <button class="toggle-btn" id="findRegex" title="Regular expression" aria-pressed="false">.*</button>
+      <span class="find-count" id="findCount">0 / 0</span>
+      <button class="icon-btn" id="findPrev" title="Previous match (Shift+Enter)"><span class="nf" aria-hidden="true">&#xf077;</span></button>
+      <button class="icon-btn" id="findNext" title="Next match (Enter / F3)"><span class="nf" aria-hidden="true">&#xf078;</span></button>
+      <button class="icon-btn" id="findClose" title="Close find (Esc)"><span class="nf" aria-hidden="true">&#xf00d;</span></button>
+      <span class="find-msg" id="findMsg"></span>
+    </div>
+
+    <!-- Severity timeline -->
+    <div class="timeline hidden" id="timelineWrap">
+      <canvas id="timeline" aria-label="Severity timeline. Click or drag to jump."></canvas>
+      <div class="timeline-tip hidden" id="timelineTip"></div>
+    </div>
+
+    <!-- Log pane + info pane -->
+    <main class="workspace" id="workspace">
+      <section class="logpane" id="logpane">
+        <div class="log-body">
+          <div class="log-header" id="logHeader" role="row"></div>
+          <div class="log-scroll" id="logScroll" tabindex="0" aria-label="Log entries">
+            <div class="log-spacer" id="logSpacer">
+              <div class="log-rows" id="logRows"></div>
+            </div>
+          </div>
+          <div class="log-overlay" id="logOverlay"></div>
+          <button class="newlines-pill hidden" id="newLinesPill"></button>
+        </div>
+        <div class="info-pane hidden" id="infoPane"></div>
+      </section>
+    </main>
+
+    <!-- Classic status bar -->
+    <footer class="statusbar" id="statusbar">
+      <div class="sb-seg sb-state" id="sbState">Ready</div>
+      <div class="sb-seg sb-main" id="sbMain"></div>
+      <div class="sb-seg sb-right" id="sbRight"></div>
+    </footer>
+  </div>
+
+  <!-- Drag and drop overlay -->
+  <div class="drop-overlay hidden" id="dropOverlay">
+    <div class="drop-card">
+      <span class="nf drop-icon" aria-hidden="true">&#xf0c5;</span>
+      <div class="drop-title">Drop logs to open</div>
+      <div class="drop-sub">Files merge into one timeline by default (toggle in Settings) — hold <kbd>Shift</kbd> while dropping to always merge</div>
+    </div>
+  </div>
+
+  <!-- Modal host -->
+  <div class="modal-backdrop hidden" id="modalRoot" aria-hidden="true">
+    <div class="dialog" id="dialog" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <input type="file" id="filePicker" multiple hidden>
+
+  <script src="data/error-codes.js"></script>
+  <script src="data/demo-logs.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/errorlookup.js"></script>
+  <script src="js/sources.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/view.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

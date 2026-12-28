@@ -1,0 +1,7 @@
+Sending message 'Cyclic Policy' to management point [MP]mp.contoso.local[/MP]...  $$<SMS_SENDER><01-15-2026 10:18:02.114+00><thread=6708 (0x1A34)>
+Message sent successfully to [MP]mp.contoso.local[/MP].  $$<SMS_SENDER><01-15-2026 10:18:02.648+00><thread=6708 (0x1A34)>
+Warning: outbound queue is 80 percent full.  $$<SMS_SENDER><01-15-2026 10:18:09.002+00><thread=6708 (0x1A34)>
+Received reply from management point, status 200.  $$<SMS_SENDER><01-15-2026 10:18:09.240+00><thread=6708 (0x1A34)>
+Error: failed to send state message after 3 attempts, HRESULT 0x80072EFD.  $$<SMS_SENDER><01-15-2026 10:19:44.900+00><thread=6708 (0x1A34)>
+Retrying state message in 60 seconds.  $$<SMS_SENDER><01-15-2026 10:19:44.905+00><thread=6708 (0x1A34)>
+State message sent successfully.  $$<SMS_SENDER><01-15-2026 10:20:46.119+00><thread=6708 (0x1A34)>

@@ -1,0 +1,23 @@
+# Rust / Tauri build output
+desktop/target/
+
+# Built desktop binaries (published as GitHub Release assets instead)
+dist/
+
+# Local server live demo output
+samples/live/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Toolchain downloads (large, not needed to build from source)
+tools/desktop-build/mingw64/
+tools/desktop-build/*.zip
+
+# Node/npm (not used, but be safe)
+node_modules/
+
+# OS noise
+Thumbs.db
+Desktop.ini
