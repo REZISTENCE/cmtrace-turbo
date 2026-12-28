@@ -183,12 +183,12 @@
       '</div>' +
       '<div class="welcome-actions">' +
       '<button class="btn primary" data-action="open-files"><span class="nf" aria-hidden="true">' + ICON.folderOpen + '</span>Open files…</button>' +
-      '<button class="btn" data-action="browse"' + (server ? '' : ' disabled title="Needs the local server: run start.cmd"') + '><span class="nf" aria-hidden="true">' + ICON.sitemap + '</span>Browse logs…</button>' +
-      '<button class="btn" data-action="open-path"' + (server ? '' : ' disabled title="Needs the local server: run start.cmd"') + '><span class="nf" aria-hidden="true">' + ICON.link + '</span>Open path…</button>' +
+      '<button class="btn" data-action="browse"' + (server ? '' : ' disabled title="Needs the built-in server - use the CMTrace Turbo desktop app"') + '><span class="nf" aria-hidden="true">' + ICON.sitemap + '</span>Browse logs…</button>' +
+      '<button class="btn" data-action="open-path"' + (server ? '' : ' disabled title="Needs the built-in server - use the CMTrace Turbo desktop app"') + '><span class="nf" aria-hidden="true">' + ICON.link + '</span>Open path…</button>' +
       '<button class="btn ghost" data-action="open-demo"><span class="nf" aria-hidden="true">' + ICON.bolt + '</span>Try the demo logs</button>' +
       '</div>' +
       '<div class="welcome-keys"><kbd>Ctrl</kbd>+<kbd>O</kbd> open · <kbd>Ctrl</kbd>+<kbd>F</kbd> find · <kbd>Ctrl</kbd>+<kbd>K</kbd> commands · <kbd>F1</kbd> shortcuts' +
-      (server ? '' : '<br><span class="welcome-offline">Static preview mode — run <b>start.cmd</b> for live tail, path opening and folder browsing.</span>') +
+      (server ? '' : '<br><span class="welcome-offline">Static preview mode - install the <b>CMTrace Turbo desktop app</b> for live tail, path opening and folder browsing.</span>') +
       '</div>';
     if (recents.length) {
       html += '<div class="welcome-recent"><div class="welcome-recent-title">Recent files</div><div class="pick-chips">' +

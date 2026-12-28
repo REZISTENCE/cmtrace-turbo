@@ -1,6 +1,6 @@
 # CMTrace Turbo
 
-A retro, browser-based log viewer for Microsoft Configuration Manager (CCM), Intune and plain-text logs — a loving, **clean-room** tribute to the classic CMTrace workflow: open, tail, merge, filter, find, highlight and decode errors. Dressed in a Turbo Pascal palette and set entirely in Nerd Fonts.
+A retro log viewer for Microsoft Configuration Manager (CCM), Intune and plain-text logs — a loving, **clean-room** tribute to the classic CMTrace workflow: open, tail, merge, filter, find, highlight and decode errors. Ships as a native Windows app (**Tauri 2 + Rust**, no Python/Node runtime), dressed in a Turbo Pascal palette and set entirely in Nerd Fonts.
 
 ![CMTrace Turbo — Turbo Pascal palette](screenshots/demo-pascal.jpeg)
 
@@ -12,27 +12,24 @@ A retro, browser-based log viewer for Microsoft Configuration Manager (CCM), Int
 
 ## Quick start
 
-Requirements: Windows with **Python 3.8+** (already present on most admin machines). No Node, no build step, no third-party packages.
+**Requirements:** Windows 10/11 with WebView2 (preinstalled). Nothing else — no Python, no Node, no build step, no third-party packages at runtime.
 
-1. Double-click **`start.cmd`** — it runs `python serve.py`, starts a local server on `http://127.0.0.1:8732/` and opens your browser. If port 8732 is taken it quietly tries the next free port.
-2. Click **Try the demo logs** on the welcome screen, or **Open files…** / **Browse logs…** / **Open path…**.
+1. Download the latest release ([GitHub Releases](https://github.com/REZISTENCE/cmtrace-turbo/releases/latest)) and run the NSIS/MSI installer — or just use the standalone `cmtrace-turbo.exe`, which needs no installation.
+2. Launch **CMTrace Turbo** and click **Try the demo logs** on the welcome screen, or **Open files…** / **Browse logs…** / **Open path…**.
 
-From a terminal:
+The window is fully resizable down to 760×480 and **remembers its position, size and maximized state** between launches. Logs can also be opened from a command line or via “Open with”:
 
 ```powershell
-python serve.py                 # open browser automatically
-python serve.py --no-browser    # just serve
-python serve.py --port 9000     # preferred port
-python serve.py --verbose       # log every request
+& "C:\Program Files\CMTrace Turbo\CMTrace Turbo.exe" "C:\Windows\CCM\Logs\AppEnforce.log"
 ```
 
-Stop the server with `Ctrl+C` in its window.
+The app embeds its own local HTTP/file server bound to `127.0.0.1` on a preferred port (8732–8747, ephemeral fallback), so path/UNC opening, folder browsing and live tailing always work — and the stable origin keeps your preferences, recents and palette intact between launches.
 
 ### Static / offline mode
 
-`index.html` is a plain static page with no bundler and no modules, so you can also open it straight from disk (`file:///…/CMTraceTurbo/index.html`) or host it on any static web server. Without the local server you still get: Open files, drag & drop, the bundled demo logs, find, filter, highlight, error lookup, export, both palettes and all the keyboard shortcuts. Path/UNC opening, folder browsing and live tailing light up when `serve.py` is running; the UI tells you when they are unavailable.
+`index.html` is a plain static page with no bundler and no modules, so you can also open it straight from disk (`file:///…/CMTraceTurbo/index.html`) or host it on any static web server for a read-only preview: Open files, drag & drop, the bundled demo logs, find, filter, highlight, error lookup, export, both palettes and all the keyboard shortcuts. Path/UNC opening, folder browsing and live tailing need the embedded server, which the desktop app always runs; the UI tells you when they are unavailable.
 
-Useful query parameters: `?demo=embedded` (open the demo logs), `?demo=live` (start the live tail demo), `?path=C:\Windows\CCM\Logs\AppEnforce.log` (open a path; add `&tail=1` to ignore existing lines).
+Useful query parameters (static mode): `?demo=embedded` (open the demo logs), `?demo=live` (start the live tail demo), `?path=C:\Windows\CCM\Logs\AppEnforce.log` (open a path; add `&tail=1` to ignore existing lines).
 
 ---
 
@@ -51,7 +48,7 @@ Useful query parameters: `?demo=embedded` (open the demo logs), `?demo=live` (st
 
 ## Windows desktop app
 
-The same viewer is also available as a native Windows application built with **Tauri 2 + Rust** (`desktop/`). The UI is unchanged HTML/CSS/JS rendered in a native window by **WebView2** (preinstalled on Windows 10/11), and the local server from `serve.py` is replaced by a Rust port that is embedded in the executable — no Python, Node or separate server needed.
+The viewer is a native Windows application built with **Tauri 2 + Rust** (`desktop/`). The UI is unchanged HTML/CSS/JS rendered in a native window by **WebView2** (preinstalled on Windows 10/11), and a small Rust HTTP/file server is embedded in the executable — no Python, Node or separate server needed. The window is dynamically resizable (no overlapping panes at any size, minimum 760×480) and persists its geometry to `%APPDATA%\com.cmtraceturbo.viewer\window-state.json`.
 
 ### Download
 
@@ -59,13 +56,13 @@ Grab the latest release from **[GitHub Releases](https://github.com/REZISTENCE/c
 
 | File | Description |
 |---|---|
-| `CMTrace.Turbo_1.0.0_x64-setup.exe` | NSIS installer (recommended) |
-| `CMTrace.Turbo_1.0.0_x64_en-US.msi` | MSI installer |
+| `CMTrace.Turbo_1.1.0_x64-setup.exe` | NSIS installer (recommended) |
+| `CMTrace.Turbo_1.1.0_x64_en-US.msi` | MSI installer |
 | `cmtrace-turbo.exe` | Standalone executable — no installation needed |
 
 - **Run**: launch `CMTrace Turbo.exe` (or install the MSI/NSIS package). Logs can also be opened from the command line or via “Open with”: `CMTrace Turbo.exe "C:\Windows\CCM\Logs\AppEnforce.log"`.
-- **Where it runs**: everything stays on the machine. The embedded server binds to `127.0.0.1` on a random free port and is only reachable locally.
-- **Build from source**: `desktop\build.cmd` (release `.exe` + installers), or `desktop\run.cmd` for a quick debug run. It needs the Rust toolchain and a C toolchain (the project was built with rustup's `stable-x86_64-pc-windows-gnu` target and a portable MinGW-w64 GCC); the Tauri CLI is used for bundling.
+- **Where it runs**: everything stays on the machine. The embedded server binds to `127.0.0.1` on a preferred port (8732–8747) and is only reachable locally; it runs while the app is open and stops when you close it.
+- **Build from source**: `desktop\build.cmd` (release `.exe` + installers), or `desktop\run.cmd` for a quick debug run. It needs the Rust toolchain (MSVC or GNU target), a C toolchain for the linker, and the Tauri CLI (`cargo install tauri-cli`) for bundling.
 - **Installers**: MSI (WiX) and NSIS `setup.exe` are produced under `desktop\target\release\bundle\`.
 
 ---
@@ -97,7 +94,7 @@ Grab the latest release from **[GitHub Releases](https://github.com/REZISTENCE/c
 - **Nerd Font everything** — bundled JetBrainsMono Nerd Font (Regular + Bold) and Symbols Nerd Font for every icon in menus, toolbar, tabs, rows and dialogs. No network fonts, no icon CDN.
 - **Command palette** (`Ctrl+K`) — fuzzy-search all commands, switch to another tab, change palette or reopen a recent file.
 - **Virtualised log grid** — only the visible rows are in the DOM, so large files scroll smoothly; column visibility, font family and 10–24 px font size are configurable and persisted.
-- **Built-in settings** saved to `localStorage` (palette, font, size, columns, merge default, ignore-existing default, update interval, details pane, timeline, local-time conversion) with *Restore defaults*.
+- **Built-in settings** saved locally (palette, font, size, columns, merge default, ignore-existing default, update interval, details pane, timeline, local-time conversion) with *Restore defaults* — and the desktop window remembers its **position, size and maximized state** between launches.
 - **Live tail demo** — one click starts a server-side writer that appends a new AppEnforce line every second or so, so you can watch tailing, follow, pause and filters in action.
 - **Local-time conversion** with the original UTC offset shown in the details pane.
 - **Welcome screen** with recent files, drag-and-drop overlay, toasts, mouse and keyboard help (`F1`), and a clean error state with *Retry* for missing files.
@@ -137,11 +134,9 @@ Grab the latest release from **[GitHub Releases](https://github.com/REZISTENCE/c
 ```
 CMTraceTurbo/
 ├─ index.html              app shell (no frameworks, no bundler)
-├─ start.cmd               double-click launcher (python serve.py)
-├─ serve.py                zero-dependency local server: static files + path/UNC reads, folder listing, live demo writer
 ├─ desktop/                native Windows app (Tauri 2 + Rust)
-│  ├─ src/main.rs          embedded assets, extraction, native window
-│  ├─ src/server.rs        Rust port of serve.py (HTTP + file API + live demo)
+│  ├─ src/main.rs          embedded assets, extraction, native window + window-state memory
+│  ├─ src/server.rs        embedded HTTP + file API + live demo writer (stable 127.0.0.1 port)
 │  ├─ tauri.conf.json      window / bundle configuration
 │  ├─ icons/               app icon (generated by tools/desktop-build/make_icon.py)
 │  ├─ build.cmd            build release exe + MSI/NSIS installers
@@ -179,7 +174,7 @@ CMTraceTurbo/
 | `GET /api/read?path=…&start=…&end=…` | byte-range read for incremental tailing |
 | `POST /api/live-demo/start` | start/refresh the live demo writer (`samples/live/AppEnforce.log`) |
 
-`~` and `%ENVVAR%` in paths are expanded server-side. Reading arbitrary local files is the whole point of a log viewer, so only run the server on a machine/account where you trust the pages you open in that browser, and stop it when you are done.
+`~` and `%ENVVAR%` in paths are expanded server-side. Reading arbitrary local files is the whole point of a log viewer, so the embedded server binds to `127.0.0.1` only, runs while CMTrace Turbo is open and stops when you close the app.
 
 ---
 
@@ -194,7 +189,7 @@ CMTraceTurbo/
 
 ## Known limitations
 
-- Live tailing and path/UNC opening need `serve.py` (browsers cannot read arbitrary paths on their own). Static mode is read-only snapshots.
+- Live tailing and path/UNC opening need the embedded local server, which the desktop app always runs. Opening `index.html` as a static page (no server) gives read-only snapshots.
 - Clipboard copy uses the async Clipboard API when the page has focus and falls back to `execCommand('copy')`; some browsers may ask for permission or refuse when the window is unfocused.
 - Plain-text logs have no standard timestamp; date/time parsing is best-effort and sorting of those rows falls back to file order.
 - The demo logs and lookup database are static data files that ship with the app; rebuild the lookup tables on a different Windows build if you need that build’s exact message wording.

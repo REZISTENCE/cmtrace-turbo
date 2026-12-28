@@ -1,8 +1,9 @@
 //! Embedded local HTTP server for CMTrace Turbo.
 //!
-//! A dependency-light Rust port of the bundled `serve.py`: it serves the web UI
-//! and exposes the small file API the front-end uses to open logs by path,
-//! browse folders and follow live files. Bound to 127.0.0.1 on an ephemeral port.
+//! Embedded local HTTP server: it serves the web UI and exposes the small file
+//! API the front-end uses to open logs by path, browse folders and follow live
+//! files. Bound to 127.0.0.1 on a preferred port (ephemeral fallback) so the
+//! webview origin - and with it the stored preferences - stays stable.
 
 use std::collections::HashMap;
 use std::fs::{self, File, OpenOptions};
@@ -17,7 +18,7 @@ use chrono::Local;
 use serde_json::{json, Value};
 
 pub const APP_NAME: &str = "CMTrace Turbo";
-pub const VERSION: &str = "1.0.0";
+pub const VERSION: &str = "1.1.0";
 
 const LOG_EXTENSIONS: [&str; 4] = [".log", ".lo_", ".lo", ".txt"];
 const MAX_READ: u64 = 8 * 1024 * 1024;
@@ -575,8 +576,24 @@ fn api_read(req: &Request, root: &Path) -> ApiResponse {
 }
 
 // --------------------------------------------------------------------------- entry point
+
+/// Preferred ports, tried in order. A stable origin keeps the webview's local
+/// storage (palette, columns, recents) intact between launches; the ephemeral
+/// fallback only kicks in when the whole range is occupied by other software.
+const PREFERRED_PORTS: [u16; 16] = [
+    8732, 8733, 8734, 8735, 8736, 8737, 8738, 8739,
+    8740, 8741, 8742, 8743, 8744, 8745, 8746, 8747,
+];
+
 pub fn start(root: PathBuf) -> std::io::Result<u16> {
-    let listener = TcpListener::bind(("127.0.0.1", 0))?;
+    let listener = PREFERRED_PORTS
+        .iter()
+        .filter_map(|port| TcpListener::bind(("127.0.0.1", *port)).ok())
+        .next()
+        .or_else(|| TcpListener::bind(("127.0.0.1", 0)).ok())
+        .ok_or_else(|| {
+            std::io::Error::new(std::io::ErrorKind::AddrInUse, "no free local port found")
+        })?;
     let port = listener.local_addr()?.port();
     thread::spawn(move || {
         for stream in listener.incoming().flatten() {

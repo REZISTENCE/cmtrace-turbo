@@ -1,6 +1,6 @@
 [package]
 name = "cmtrace-turbo"
-version = "1.0.0"
+version = "1.1.0"
 description = "CMTrace Turbo - retro log viewer for ConfigMgr, Intune and plain-text logs"
 edition = "2021"
 rust-version = "1.77"

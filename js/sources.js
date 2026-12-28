@@ -8,7 +8,7 @@
     return err;
   }
 
-  /* ----- Local server (serve.py) ------------------------------------------------- */
+  /* ----- Local server (embedded Rust file API) ----------------------------------- */
   function ServerReader(path, name) {
     this.kind = 'server';
     this.path = path;

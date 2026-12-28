@@ -24,7 +24,7 @@
 
   function ensureServer(what) {
     if (state.serverAvailable) return true;
-    CMT.toast((what || 'This feature') + ' needs the local server. Start it with start.cmd (or “python serve.py”), then reload this page.', 'error', 6500);
+    CMT.toast((what || 'This feature') + ' needs the built-in local file server. Use the installed CMTrace Turbo desktop app for path opening, folder browsing and live tailing.', 'error', 6500);
     return false;
   }
 
@@ -322,7 +322,7 @@
         b.loading = false;
         // A network failure here almost always means the local server stopped (or was never started).
         b.error = 'Cannot reach the local server at 127.0.0.1 (' + ((err && err.message) || err) + '). ' +
-          'Start it with start.cmd (or “python serve.py”) in the CMTrace Turbo folder, then click Retry.';
+          'Restart CMTrace Turbo, then click Retry.';
         renderList();
       });
     }
@@ -742,7 +742,7 @@
       '<h4>Palette</h4>' +
       '<p>“Turbo Pascal” borrows the unmistakable look of Borland’s classic DOS IDE: blue field, yellow text, grey menu strips and cyan window frames. “Turbo Pascal Modern” reinterprets it as a late-night navy slate with gold accents.</p>' +
       '<h4>Tech</h4>' +
-      '<p>Plain HTML, CSS and JavaScript — no frameworks, no build step. A tiny zero-dependency Python server (<code>serve.py</code>) adds path/UNC opening, folder browsing and live tailing. Preferences, filters and recents stay in your browser’s local storage.</p>' +
+      '<p>Plain HTML, CSS and JavaScript - no frameworks, no build step. The desktop build embeds a tiny zero-dependency Rust server that adds path/UNC opening, folder browsing and live tailing. Preferences, filters and recents stay on your machine, and the window remembers its position and size.</p>' +
       '</div>';
     openModal('about', frame('About CMTrace Turbo', ICON.terminal, body, '<button class="btn primary" type="button" data-dlg-close>Done</button>'), { wide: true });
   }
