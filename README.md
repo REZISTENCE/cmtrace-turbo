@@ -59,8 +59,8 @@ Grab the latest release from **[GitHub Releases](https://github.com/REZISTENCE/c
 
 | File | Description |
 |---|---|
-| `CMTrace Turbo_1.0.0_x64-setup.exe` | NSIS installer (recommended) |
-| `CMTrace Turbo_1.0.0_x64_en-US.msi` | MSI installer |
+| `CMTrace.Turbo_1.0.0_x64-setup.exe` | NSIS installer (recommended) |
+| `CMTrace.Turbo_1.0.0_x64_en-US.msi` | MSI installer |
 | `cmtrace-turbo.exe` | Standalone executable — no installation needed |
 
 - **Run**: launch `CMTrace Turbo.exe` (or install the MSI/NSIS package). Logs can also be opened from the command line or via “Open with”: `CMTrace Turbo.exe "C:\Windows\CCM\Logs\AppEnforce.log"`.
